@@ -1,0 +1,10 @@
+fastapi==0.121.1
+httpx==0.28.1
+psycopg2-binary==2.9.11
+pydantic==2.12.4
+PyJWT==2.10.1
+python-dotenv==1.2.1
+requests==2.32.5
+SQLAlchemy==2.0.44
+uvicorn==0.38.0
+alembic==1.14.0

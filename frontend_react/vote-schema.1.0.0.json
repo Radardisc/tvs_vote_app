@@ -1,0 +1,226 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vote Selection and Results Schema",
+  "description": "Schema for different types of vote selection methods and their results",
+  
+  "definitions": {
+    "baseResult": {
+      "type": "object",
+      "required": ["total_voters", "options"],
+      "properties": {
+        "total_voters": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of voters who participated"
+        },
+        "options": {
+          "type": "object",
+          "description": "Map of option IDs to their respective results"
+        }
+      }
+    }
+  },
+
+  "type": "object",
+  "required": ["type", "version", "options"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["single_choice", "multiple_choice", "ranked_order", "point_distribution"],
+      "description": "The fundamental type of vote selection method"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of the schema"
+    },
+    "options": {
+      "oneOf": [
+        {
+          "description": "Single choice voting options",
+          "type": "object",
+          "required": ["options"],
+          "properties": {
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            }
+          }
+        },
+        {
+          "description": "Multiple choice voting options",
+          "type": "object",
+          "required": ["options", "maxSelections"],
+          "properties": {
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            "maxSelections": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Maximum number of selections allowed"
+            }
+          }
+        },
+        {
+          "description": "Ranked order voting options",
+          "type": "object",
+          "required": ["options", "mustRankAll"],
+          "properties": {
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            "mustRankAll": {
+              "type": "boolean",
+              "description": "Whether all options must be ranked"
+            }
+          }
+        },
+        {
+          "description": "Point distribution voting options",
+          "type": "object",
+          "required": ["options", "totalPoints"],
+          "properties": {
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2
+            },
+            "totalPoints": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Total points that must be distributed"
+            },
+            "maxPointsPerOption": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Maximum points that can be assigned to a single option"
+            }
+          }
+        }
+      ]
+    },
+    "results": {
+      "oneOf": [
+        {
+          "description": "Single choice results",
+          "allOf": [
+            { "$ref": "#/definitions/baseResult" },
+            {
+              "properties": {
+                "options": {
+                  "patternProperties": {
+                    "^.*$": {
+                      "type": "object",
+                      "required": ["votes"],
+                      "properties": {
+                        "votes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "Number of votes for this option"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "description": "Multiple choice results",
+          "allOf": [
+            { "$ref": "#/definitions/baseResult" },
+            {
+              "properties": {
+                "options": {
+                  "patternProperties": {
+                    "^.*$": {
+                      "type": "object",
+                      "required": ["votes"],
+                      "properties": {
+                        "votes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "Number of votes for this option"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "description": "Ranked order results",
+          "allOf": [
+            { "$ref": "#/definitions/baseResult" },
+            {
+              "properties": {
+                "options": {
+                  "patternProperties": {
+                    "^.*$": {
+                      "type": "object",
+                      "required": ["rank_distribution"],
+                      "properties": {
+                        "rank_distribution": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[0-9]+$": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "description": "Number of voters who gave this rank to this option"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "description": "Point distribution results",
+          "allOf": [
+            { "$ref": "#/definitions/baseResult" },
+            {
+              "properties": {
+                "options": {
+                  "patternProperties": {
+                    "^.*$": {
+                      "type": "object",
+                      "required": ["points"],
+                      "properties": {
+                        "points": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "Total points allocated to this option"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

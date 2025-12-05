@@ -1,0 +1,41 @@
+{
+  "auth": {
+    "enabled": true,
+    "provider": "keycloak",
+    "realmStrategy": "user-selected"
+  },
+  "region": {
+    "name": "Global Voting System",
+    "subdomain": "global",
+    "defaultGroups": []
+  },
+  "availableRealms": [
+    {
+      "id": "united_states",
+      "name": "United States",
+      "description": "Twitter users in the United States",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇺🇸"
+    },
+    {
+      "id": "japan",
+      "name": "Japan",
+      "description": "Twitter users in Japan",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇯🇵"
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "description": "Twitter users in Brazil",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇧🇷"
+    }
+  ],
+  "userGroupMapping": {
+    "enabled": false
+  }
+}

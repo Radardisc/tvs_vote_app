@@ -1,0 +1,36 @@
+{
+  "auth": {
+    "enabled": true,
+    "provider": "keycloak",
+    "keycloakUrl": "https://auth.utah.votesys.io",
+    "realm": "utah",
+    "clientId": "votesys_web_app",
+    "realmStrategy": "static"
+  },
+  "region": {
+    "name": "State of Utah",
+    "subdomain": "utah.us",
+    "defaultGroups": [
+      {
+        "value": "/united_states/utah/state/elections",
+        "label": "State Elections",
+        "description": "Utah state-wide elections"
+      },
+      {
+        "value": "/united_states/utah/state/referendums",
+        "label": "State Referendums",
+        "description": "Utah state referendums"
+      },
+      {
+        "value": "/united_states/utah/salt_lake_city/city/elections",
+        "label": "Salt Lake City Elections",
+        "description": "Salt Lake City municipal elections"
+      }
+    ]
+  },
+  "userGroupMapping": {
+    "enabled": true,
+    "mapFromKeycloakGroups": true,
+    "groupPrefix": "united_states/utah"
+  }
+}

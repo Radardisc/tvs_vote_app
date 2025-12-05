@@ -1,0 +1,22 @@
+{
+  "/dev": {
+    "nodeAddress": "http://localhost:8090",
+    "nodeId": "dev",
+    "description": "Development/localhost node"
+  },
+  "/default": {
+    "nodeAddress": "http://localhost:8090",
+    "nodeId": "default",
+    "description": "Default voting node"
+  },
+  "/united_states/utah": {
+    "nodeAddress": "http://utah.us.votesys.io",
+    "nodeId": "utah",
+    "description": "Utah state node"
+  },
+  "/united_states/utah/salt_lake_city": {
+    "nodeAddress": "http://slc.utah.us.votesys.io",
+    "nodeId": "salt_lake_city",
+    "description": "Salt Lake City municipal node"
+  }
+}

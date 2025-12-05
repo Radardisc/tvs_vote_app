@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: tvs_vote_db
+    environment:
+      POSTGRES_USER: tvs_vote_app_py
+      POSTGRES_PASSWORD: tvs_vote_app_py_password
+      POSTGRES_DB: tvs_vote_app_py
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tvs_vote_app_py"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - tvs_network
+
+  # FastAPI Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tvs_vote_backend
+    env_file:
+      - .env.docker
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      # Mount source code for development (optional - comment out for production)
+      - ./src:/app/src
+      # Mount alembic for migrations
+      - ./alembic.ini:/app/alembic.ini
+    networks:
+      - tvs_network
+    command: >
+      sh -c "
+        echo 'Waiting for database...' &&
+        python run_alembic.py --env .env.docker --command upgrade head &&
+        echo 'Starting application...' &&
+        uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+
+  # Keycloak (Optional - for authentication)
+  # keycloak:
+  #   image: quay.io/keycloak/keycloak:23.0
+  #   container_name: tvs_keycloak
+  #   environment:
+  #     KEYCLOAK_ADMIN: admin
+  #     KEYCLOAK_ADMIN_PASSWORD: admin
+  #     KC_DB: postgres
+  #     KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+  #     KC_DB_USERNAME: tvs_vote_app_py
+  #     KC_DB_PASSWORD: tvs_vote_app_py_password
+  #   ports:
+  #     - "8080:8080"
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #   command: start-dev
+  #   networks:
+  #     - tvs_network
+
+networks:
+  tvs_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local

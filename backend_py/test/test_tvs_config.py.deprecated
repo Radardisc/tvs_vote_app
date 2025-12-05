@@ -1,0 +1,265 @@
+"""
+Unit tests for TVS node configuration and @ separator parsing.
+"""
+
+import pytest
+import os
+import tempfile
+import json
+from unittest.mock import patch
+
+from src.tvs_config import (
+    TVSNodeConfig,
+    get_tvs_node_config,
+    get_node_id_from_department_path,
+    get_node_url_from_department_path
+)
+
+
+class TestTVSNodeConfig:
+    """Test TVS node configuration loading and parsing"""
+
+    def test_single_node_mode_no_mapping(self):
+        """Test single-node mode when no mapping is configured"""
+        with patch.dict(os.environ, {}, clear=True):
+            config = TVSNodeConfig()
+            assert config.node_mapping == {}
+            assert not config.is_multi_node_mode()
+
+    def test_load_from_env_variable(self):
+        """Test loading node mapping from environment variable"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090", "usa": "http://usa.tvs.com:8090"}
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+            assert config.node_mapping == mapping
+            assert config.is_multi_node_mode()
+
+    def test_load_from_file(self):
+        """Test loading node mapping from file"""
+        mapping = {
+            "brazil": "http://brazil.tvs.com:8090",
+            "united_states/utah": "http://utah.tvs.com:8090"
+        }
+
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+            json.dump(mapping, f)
+            temp_file = f.name
+
+        try:
+            with patch.dict(os.environ, {"TVS_NODE_MAPPING_FILE": temp_file}):
+                config = TVSNodeConfig()
+                assert config.node_mapping == mapping
+                assert config.is_multi_node_mode()
+        finally:
+            os.unlink(temp_file)
+
+    def test_file_takes_precedence_over_env_var(self):
+        """Test that TVS_NODE_MAPPING_FILE takes precedence over TVS_NODE_MAPPING"""
+        file_mapping = {"brazil": "http://brazil-file.tvs.com:8090"}
+        env_mapping = {"usa": "http://usa-env.tvs.com:8090"}
+
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+            json.dump(file_mapping, f)
+            temp_file = f.name
+
+        try:
+            with patch.dict(os.environ, {
+                "TVS_NODE_MAPPING_FILE": temp_file,
+                "TVS_NODE_MAPPING": json.dumps(env_mapping)
+            }):
+                config = TVSNodeConfig()
+                assert config.node_mapping == file_mapping
+        finally:
+            os.unlink(temp_file)
+
+
+class TestNodeIdExtraction:
+    """Test @ separator parsing"""
+
+    def test_extract_flat_node_id(self):
+        """Test extracting flat node identifier"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090"}
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+
+            assert config.get_node_id_from_group("brazil@/sports/football") == "brazil"
+            assert config.get_node_id_from_group("brazil@/sports") == "brazil"
+            assert config.get_node_id_from_group("brazil@/") == "brazil"
+
+    def test_extract_hierarchical_node_id(self):
+        """Test extracting hierarchical node identifier"""
+        mapping = {
+            "united_states/utah": "http://utah.tvs.com:8090",
+            "europe/france": "http://france.tvs.com:8090"
+        }
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+
+            assert config.get_node_id_from_group("united_states/utah@/sports") == "united_states/utah"
+            assert config.get_node_id_from_group("europe/france@/politics/election") == "europe/france"
+
+    def test_missing_separator_returns_none(self):
+        """Test that missing @ separator returns None (strict mode)"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090"}
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+
+            # Old format (no @) should return None
+            assert config.get_node_id_from_group("/brazil/sports/football") is None
+            assert config.get_node_id_from_group("brazil/sports") is None
+
+    def test_empty_node_id_returns_none(self):
+        """Test that empty node identifier returns None"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090"}
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+
+            assert config.get_node_id_from_group("@/sports") is None
+            assert config.get_node_id_from_group("  @/sports") is None
+
+    def test_unknown_node_returns_none_in_multi_node_mode(self):
+        """Test that unknown node returns None in multi-node mode"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090"}
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+
+            # Unknown node should return None
+            assert config.get_node_id_from_group("unknown@/sports") is None
+
+    def test_accepts_any_node_in_single_node_mode(self):
+        """Test that any node is accepted in single-node mode"""
+        with patch.dict(os.environ, {}, clear=True):
+            config = TVSNodeConfig()
+
+            # Should accept any node in single-node mode
+            assert config.get_node_id_from_group("brazil@/sports") == "brazil"
+            assert config.get_node_id_from_group("unknown@/path") == "unknown"
+
+
+class TestGroupPathExtraction:
+    """Test extracting group path from department path"""
+
+    def test_extract_group_path(self):
+        """Test extracting group path after @ separator"""
+        with patch.dict(os.environ, {}, clear=True):
+            config = TVSNodeConfig()
+
+            assert config.get_group_path_only("brazil@/sports/football") == "/sports/football"
+            assert config.get_group_path_only("brazil@/sports") == "/sports"
+            assert config.get_group_path_only("united_states/utah@/food/restaurants") == "/food/restaurants"
+
+    def test_extract_group_path_no_separator(self):
+        """Test that missing @ returns None"""
+        with patch.dict(os.environ, {}, clear=True):
+            config = TVSNodeConfig()
+
+            assert config.get_group_path_only("/brazil/sports") is None
+            assert config.get_group_path_only("brazil/sports") is None
+
+
+class TestGroupPathValidation:
+    """Test group path validation"""
+
+    def test_validate_valid_paths(self):
+        """Test validation of valid department paths"""
+        mapping = {
+            "brazil": "http://brazil.tvs.com:8090",
+            "united_states/utah": "http://utah.tvs.com:8090"
+        }
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+
+            assert config.validate_group_path("brazil@/sports/football") is True
+            assert config.validate_group_path("brazil@/sports") is True
+            assert config.validate_group_path("united_states/utah@/food") is True
+
+    def test_validate_missing_separator(self):
+        """Test validation fails without @ separator"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090"}
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+
+            assert config.validate_group_path("/brazil/sports") is False
+            assert config.validate_group_path("brazil/sports") is False
+
+    def test_validate_unknown_node(self):
+        """Test validation fails for unknown node in multi-node mode"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090"}
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+
+            assert config.validate_group_path("unknown@/sports") is False
+
+    def test_validate_empty_node(self):
+        """Test validation fails for empty node identifier"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090"}
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+
+            assert config.validate_group_path("@/sports") is False
+
+    def test_validate_accepts_any_node_single_mode(self):
+        """Test validation accepts any node in single-node mode"""
+        with patch.dict(os.environ, {}, clear=True):
+            config = TVSNodeConfig()
+
+            assert config.validate_group_path("brazil@/sports") is True
+            assert config.validate_group_path("unknown@/path") is True
+
+
+class TestNodeUrlResolution:
+    """Test node URL resolution"""
+
+    def test_get_node_url(self):
+        """Test getting node URL by identifier"""
+        mapping = {
+            "brazil": "http://brazil.tvs.com:8090",
+            "united_states/utah": "http://utah.tvs.com:8090"
+        }
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            config = TVSNodeConfig()
+
+            assert config.get_node_url("brazil") == "http://brazil.tvs.com:8090"
+            assert config.get_node_url("united_states/utah") == "http://utah.tvs.com:8090"
+
+    def test_get_node_url_unknown_returns_default(self):
+        """Test unknown node returns default URL"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090"}
+        default_url = "http://default.tvs.com:8090"
+        with patch.dict(os.environ, {
+            "TVS_NODE_MAPPING": json.dumps(mapping),
+            "TVS_DEFAULT_NODE_URL": default_url
+        }):
+            config = TVSNodeConfig()
+
+            assert config.get_node_url("unknown") == default_url
+
+
+class TestConvenienceFunctions:
+    """Test convenience functions"""
+
+    def test_get_node_id_from_department_path(self):
+        """Test convenience function for extracting node ID"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090"}
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            # Reset singleton
+            import src.tvs_config
+            src.tvs_config._tvs_node_config = None
+
+            node_id = get_node_id_from_department_path("brazil@/sports/football")
+            assert node_id == "brazil"
+
+    def test_get_node_url_from_department_path(self):
+        """Test convenience function for getting node URL"""
+        mapping = {"brazil": "http://brazil.tvs.com:8090"}
+        with patch.dict(os.environ, {"TVS_NODE_MAPPING": json.dumps(mapping)}):
+            # Reset singleton
+            import src.tvs_config
+            src.tvs_config._tvs_node_config = None
+
+            url = get_node_url_from_department_path("brazil@/sports/football")
+            assert url == "http://brazil.tvs.com:8090"
+
+
+if __name__ == "__main__":
+    pytest.main([__file__, "-v"])

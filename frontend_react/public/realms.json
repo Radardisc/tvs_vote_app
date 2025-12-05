@@ -1,0 +1,68 @@
+{
+  "realms": [
+    {
+      "id": "tfs_user",
+      "name": "TFS User Portal",
+      "description": "Main user authentication realm",
+      "keycloakUrl": "http://localhost:8080",
+      "clientId": "tfs_user_web_app",
+      "icon": "👤"
+    },
+    {
+      "id": "tfs_admin",
+      "name": "TFS Admin Portal",
+      "description": "Administrative access realm",
+      "keycloakUrl": "http://localhost:8080",
+      "clientId": "tfs_admin_web_app",
+      "icon": "⚙️"
+    },
+    {
+      "id": "tfs_app_user",
+      "name": "TFS Application User",
+      "description": "Application-specific user realm",
+      "keycloakUrl": "http://localhost:8080",
+      "clientId": "tfs_app_user_web_app",
+      "icon": "📱"
+    },
+    {
+      "id": "tfs_developer",
+      "name": "Developer Access",
+      "description": "Development and testing realm",
+      "keycloakUrl": "http://localhost:8080",
+      "clientId": "tfs_dev_web_app",
+      "icon": "💻"
+    },
+    {
+      "id": "tfs_vendor",
+      "name": "Vendor Portal",
+      "description": "External vendor access realm",
+      "keycloakUrl": "http://localhost:8080",
+      "clientId": "tfs_vendor_web_app",
+      "icon": "🏢"
+    },
+    {
+      "id": "tfs_partner",
+      "name": "Partner Network",
+      "description": "Partner organization realm",
+      "keycloakUrl": "http://localhost:8080",
+      "clientId": "tfs_partner_web_app",
+      "icon": "🤝"
+    },
+    {
+      "id": "tfs_support",
+      "name": "Support Team",
+      "description": "Customer support access realm",
+      "keycloakUrl": "http://localhost:8080",
+      "clientId": "tfs_support_web_app",
+      "icon": "💬"
+    },
+    {
+      "id": "tfs_analytics",
+      "name": "Analytics & Reporting",
+      "description": "Business intelligence realm",
+      "keycloakUrl": "http://localhost:8080",
+      "clientId": "tfs_analytics_web_app",
+      "icon": "📊"
+    }
+  ]
+}

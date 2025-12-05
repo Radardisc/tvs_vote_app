@@ -1,0 +1,85 @@
+# Git
+.git
+.gitignore
+.github
+
+# Documentation
+*.md
+docs/
+CLAUDE.md
+README.md
+
+# CI/CD
+ci.sh
+.github/
+
+# Python
+backend_py/venv/
+backend_py/.venv/
+backend_py/__pycache__/
+backend_py/**/__pycache__/
+backend_py/**/*.pyc
+backend_py/**/*.pyo
+backend_py/**/*.pyd
+backend_py/.pytest_cache/
+backend_py/.coverage
+backend_py/htmlcov/
+backend_py/*.egg-info/
+backend_py/dist/
+backend_py/build/
+
+# Python environment files (use Docker ENV instead)
+backend_py/.env
+backend_py/.env.*
+!backend_py/.env.example
+
+# Frontend
+frontend_react/node_modules/
+frontend_react/build/
+frontend_react/dist/
+frontend_react/.vite/
+frontend_react/npm-debug.log*
+frontend_react/yarn-debug.log*
+frontend_react/yarn-error.log*
+
+# Frontend environment files (use Docker ENV instead)
+frontend_react/.env
+frontend_react/.env.*
+!frontend_react/.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+backend_py/test/
+frontend_react/src/**/*.test.js
+frontend_react/src/**/*.test.jsx
+frontend_react/src/**/*.spec.js
+frontend_react/src/**/*.spec.jsx
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Config (mount at runtime instead)
+backend_py/config/
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Misc
+.coverage
+.pytest_cache
+coverage/

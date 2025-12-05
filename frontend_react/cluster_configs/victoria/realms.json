@@ -1,0 +1,636 @@
+{
+  "realms": [
+    {
+      "id": "alpine",
+      "name": "Alpine Shire",
+      "description": "Alpine Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏔️"
+    },
+    {
+      "id": "ararat",
+      "name": "Ararat Rural City",
+      "description": "Ararat Rural City Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "ballarat",
+      "name": "City of Ballarat",
+      "description": "City of Ballarat Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏙️"
+    },
+    {
+      "id": "banyule",
+      "name": "City of Banyule",
+      "description": "City of Banyule Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "bass_coast",
+      "name": "Bass Coast Shire",
+      "description": "Bass Coast Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🌊"
+    },
+    {
+      "id": "baw_baw",
+      "name": "Baw Baw Shire",
+      "description": "Baw Baw Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "bayside",
+      "name": "City of Bayside",
+      "description": "City of Bayside Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏖️"
+    },
+    {
+      "id": "benalla",
+      "name": "Benalla Rural City",
+      "description": "Benalla Rural City Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "boroondara",
+      "name": "City of Boroondara",
+      "description": "City of Boroondara Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "brimbank",
+      "name": "City of Brimbank",
+      "description": "City of Brimbank Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "buloke",
+      "name": "Buloke Shire",
+      "description": "Buloke Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🌾"
+    },
+    {
+      "id": "campaspe",
+      "name": "Campaspe Shire",
+      "description": "Campaspe Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "cardinia",
+      "name": "Cardinia Shire",
+      "description": "Cardinia Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "casey",
+      "name": "City of Casey",
+      "description": "City of Casey Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏙️"
+    },
+    {
+      "id": "central_goldfields",
+      "name": "Central Goldfields Shire",
+      "description": "Central Goldfields Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "⚒️"
+    },
+    {
+      "id": "colac_otway",
+      "name": "Colac Otway Shire",
+      "description": "Colac Otway Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "corangamite",
+      "name": "Corangamite Shire",
+      "description": "Corangamite Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "darebin",
+      "name": "City of Darebin",
+      "description": "City of Darebin Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "east_gippsland",
+      "name": "East Gippsland Shire",
+      "description": "East Gippsland Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🌲"
+    },
+    {
+      "id": "frankston",
+      "name": "City of Frankston",
+      "description": "City of Frankston Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏖️"
+    },
+    {
+      "id": "gannawarra",
+      "name": "Gannawarra Shire",
+      "description": "Gannawarra Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "glen_eira",
+      "name": "City of Glen Eira",
+      "description": "City of Glen Eira Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "glenelg",
+      "name": "Glenelg Shire",
+      "description": "Glenelg Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "golden_plains",
+      "name": "Golden Plains Shire",
+      "description": "Golden Plains Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🌾"
+    },
+    {
+      "id": "greater_bendigo",
+      "name": "City of Greater Bendigo",
+      "description": "City of Greater Bendigo Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏙️"
+    },
+    {
+      "id": "greater_dandenong",
+      "name": "City of Greater Dandenong",
+      "description": "City of Greater Dandenong Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏙️"
+    },
+    {
+      "id": "greater_geelong",
+      "name": "City of Greater Geelong",
+      "description": "City of Greater Geelong Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏙️"
+    },
+    {
+      "id": "greater_shepparton",
+      "name": "City of Greater Shepparton",
+      "description": "City of Greater Shepparton Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏙️"
+    },
+    {
+      "id": "hepburn",
+      "name": "Hepburn Shire",
+      "description": "Hepburn Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "♨️"
+    },
+    {
+      "id": "hindmarsh",
+      "name": "Hindmarsh Shire",
+      "description": "Hindmarsh Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "hobsons_bay",
+      "name": "City of Hobsons Bay",
+      "description": "City of Hobsons Bay Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "⚓"
+    },
+    {
+      "id": "horsham",
+      "name": "Horsham Rural City",
+      "description": "Horsham Rural City Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "hume",
+      "name": "City of Hume",
+      "description": "City of Hume Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "indigo",
+      "name": "Indigo Shire",
+      "description": "Indigo Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "kingston",
+      "name": "City of Kingston",
+      "description": "City of Kingston Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "knox",
+      "name": "City of Knox",
+      "description": "City of Knox Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "latrobe",
+      "name": "Latrobe City",
+      "description": "Latrobe City Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏙️"
+    },
+    {
+      "id": "loddon",
+      "name": "Loddon Shire",
+      "description": "Loddon Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "macedon_ranges",
+      "name": "Macedon Ranges Shire",
+      "description": "Macedon Ranges Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏔️"
+    },
+    {
+      "id": "manningham",
+      "name": "City of Manningham",
+      "description": "City of Manningham Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "mansfield",
+      "name": "Mansfield Shire",
+      "description": "Mansfield Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "maribyrnong",
+      "name": "City of Maribyrnong",
+      "description": "City of Maribyrnong Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "maroondah",
+      "name": "City of Maroondah",
+      "description": "City of Maroondah Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "melbourne",
+      "name": "City of Melbourne",
+      "description": "City of Melbourne Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏙️"
+    },
+    {
+      "id": "melton",
+      "name": "City of Melton",
+      "description": "City of Melton Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "mildura",
+      "name": "Mildura Rural City",
+      "description": "Mildura Rural City Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🍊"
+    },
+    {
+      "id": "mitchell",
+      "name": "Mitchell Shire",
+      "description": "Mitchell Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "moira",
+      "name": "Moira Shire",
+      "description": "Moira Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "monash",
+      "name": "City of Monash",
+      "description": "City of Monash Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "moonee_valley",
+      "name": "City of Moonee Valley",
+      "description": "City of Moonee Valley Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏇"
+    },
+    {
+      "id": "moorabool",
+      "name": "Moorabool Shire",
+      "description": "Moorabool Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "moreland",
+      "name": "City of Moreland",
+      "description": "City of Moreland Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "mornington_peninsula",
+      "name": "Mornington Peninsula Shire",
+      "description": "Mornington Peninsula Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏖️"
+    },
+    {
+      "id": "mount_alexander",
+      "name": "Mount Alexander Shire",
+      "description": "Mount Alexander Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "⛰️"
+    },
+    {
+      "id": "moyne",
+      "name": "Moyne Shire",
+      "description": "Moyne Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "murrindindi",
+      "name": "Murrindindi Shire",
+      "description": "Murrindindi Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "nillumbik",
+      "name": "Nillumbik Shire",
+      "description": "Nillumbik Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🌳"
+    },
+    {
+      "id": "northern_grampians",
+      "name": "Northern Grampians Shire",
+      "description": "Northern Grampians Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "⛰️"
+    },
+    {
+      "id": "port_phillip",
+      "name": "City of Port Phillip",
+      "description": "City of Port Phillip Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "⚓"
+    },
+    {
+      "id": "pyrenees",
+      "name": "Pyrenees Shire",
+      "description": "Pyrenees Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "queenscliffe",
+      "name": "Borough of Queenscliffe",
+      "description": "Borough of Queenscliffe Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏖️"
+    },
+    {
+      "id": "south_gippsland",
+      "name": "South Gippsland Shire",
+      "description": "South Gippsland Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "southern_grampians",
+      "name": "Southern Grampians Shire",
+      "description": "Southern Grampians Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "⛰️"
+    },
+    {
+      "id": "stonnington",
+      "name": "City of Stonnington",
+      "description": "City of Stonnington Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "strathbogie",
+      "name": "Strathbogie Shire",
+      "description": "Strathbogie Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "surf_coast",
+      "name": "Surf Coast Shire",
+      "description": "Surf Coast Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏄"
+    },
+    {
+      "id": "swan_hill",
+      "name": "Swan Hill Rural City",
+      "description": "Swan Hill Rural City Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "towong",
+      "name": "Towong Shire",
+      "description": "Towong Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "wangaratta",
+      "name": "Rural City of Wangaratta",
+      "description": "Rural City of Wangaratta Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "warrnambool",
+      "name": "City of Warrnambool",
+      "description": "City of Warrnambool Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏙️"
+    },
+    {
+      "id": "wellington",
+      "name": "Wellington Shire",
+      "description": "Wellington Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "west_wimmera",
+      "name": "West Wimmera Shire",
+      "description": "West Wimmera Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "whitehorse",
+      "name": "City of Whitehorse",
+      "description": "City of Whitehorse Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "whittlesea",
+      "name": "City of Whittlesea",
+      "description": "City of Whittlesea Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "wodonga",
+      "name": "City of Wodonga",
+      "description": "City of Wodonga Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏙️"
+    },
+    {
+      "id": "wyndham",
+      "name": "City of Wyndham",
+      "description": "City of Wyndham Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "yarra",
+      "name": "City of Yarra",
+      "description": "City of Yarra Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    },
+    {
+      "id": "yarra_ranges",
+      "name": "Yarra Ranges Shire",
+      "description": "Yarra Ranges Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏔️"
+    },
+    {
+      "id": "yarriambiack",
+      "name": "Yarriambiack Shire",
+      "description": "Yarriambiack Shire Council",
+      "keycloakUrl": "https://auth.victoria.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🏛️"
+    }
+  ]
+}

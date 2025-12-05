@@ -1,0 +1,11 @@
+{
+  "brazil": "http://brazil.tvs.com:8090",
+  "europe": "http://europe.tvs.com:8090",
+  "asia": "http://asia.tvs.com:8090",
+  "australia": "http://australia.tvs.com:8090",
+  "united_states/utah": "http://utah.tvs.com:8090",
+  "united_states/new_york": "http://newyork.tvs.com:8090",
+  "united_states/california": "http://california.tvs.com:8090",
+  "europe/france": "http://france.tvs.com:8090",
+  "europe/germany": "http://germany.tvs.com:8090"
+}

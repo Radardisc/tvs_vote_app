@@ -1,0 +1,84 @@
+{
+  "realms": [
+    {
+      "id": "united_states",
+      "name": "United States",
+      "description": "Twitter users in the United States",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇺🇸"
+    },
+    {
+      "id": "japan",
+      "name": "Japan",
+      "description": "Twitter users in Japan",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇯🇵"
+    },
+    {
+      "id": "india",
+      "name": "India",
+      "description": "Twitter users in India",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇮🇳"
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "description": "Twitter users in Brazil",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇧🇷"
+    },
+    {
+      "id": "indonesia",
+      "name": "Indonesia",
+      "description": "Twitter users in Indonesia",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇮🇩"
+    },
+    {
+      "id": "united_kingdom",
+      "name": "United Kingdom",
+      "description": "Twitter users in the United Kingdom",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇬🇧"
+    },
+    {
+      "id": "turkey",
+      "name": "Turkey",
+      "description": "Twitter users in Turkey",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇹🇷"
+    },
+    {
+      "id": "saudi_arabia",
+      "name": "Saudi Arabia",
+      "description": "Twitter users in Saudi Arabia",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇸🇦"
+    },
+    {
+      "id": "mexico",
+      "name": "Mexico",
+      "description": "Twitter users in Mexico",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇲🇽"
+    },
+    {
+      "id": "thailand",
+      "name": "Thailand",
+      "description": "Twitter users in Thailand",
+      "keycloakUrl": "https://auth.global.votesys.io",
+      "clientId": "votesys_web_app",
+      "icon": "🇹🇭"
+    }
+  ]
+}

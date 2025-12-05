@@ -1,0 +1,35 @@
+{
+  "auth": {
+    "enabled": true,
+    "provider": "keycloak",
+    "keycloakUrl": "http://localhost:8080",
+    "realm": "tvs_vote_app",
+    "clientId": "tvs_vote_app_client",
+    "realmStrategy": "static"
+  },
+  "region": {
+    "name": "Development Environment",
+    "subdomain": "localhost",
+    "defaultGroups": [
+      {
+        "value": "/dev/test/votes",
+        "label": "Test Votes",
+        "description": "Development test voting"
+      },
+      {
+        "value": "/dev/groups",
+        "label": "Groups",
+        "description": "Decide which groups will be added"
+      },
+      {
+        "value": "/default/general",
+        "label": "General Voting",
+        "description": "Default voting group"
+      }
+    ]
+  },
+  "userGroupMapping": {
+    "enabled": true,
+    "mapFromKeycloakGroups": true
+  }
+}
